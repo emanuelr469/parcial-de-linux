@@ -1,0 +1,73 @@
+#!/bin/bash 
+
+componente=$(zenity --list \
+                    --tittle="menu" \
+                    --height=200 \
+                    --width=100 \
+                    --ok-label="Aceptar" \
+                    --cancel-label="Cancelar" \
+                    --text="Selecciona un una opcion"
+                    --radiolist \
+                    --column="" \
+                    --column="Componente" \
+                    1 "crear usuarios" 2 "crear grupo" 3 "agregar un ususario a un grupo" 4 "salir"
+ans=$?
+if [ $ans -eq 0]
+then
+echo "Has elegido: ${componente}"
+else
+echo "no has elegido nigun componenete"
+fi
+
+
+
+
+)
+
+menu(){
+echo "Ingrese una opcion valida"
+opcion=""
+usuarios=""
+grupo=""
+}
+crear_usuarios(){
+echo "Ingrese el nombre del usuario que quiere eliminar"
+read usuario
+sudo usseradd -m $usuario --s bin/bash
+sudo passwd $usuario
+echo "Usuario creado con exito"
+}
+Agregar_grupo(){
+echo "Ingrese el nombre del grupo que quiere agregar"
+read grupo
+sudo groupadd $grupo
+echo "Grupo agregado con exito"
+}
+Agregar_usuario_a_un_grupo(){
+echo "Ingrese el nombre del usuario que quisiera agregar a un grupo"
+read usuario
+echo "cual es el nombre del grupo al que quisiera agregar al usuario"
+read grupo
+sudo usermod -aG $grupo $usuario
+echo "el_usuario_a_sido_agregado_con_exito"
+}
+salir(){
+exit 0
+}
+while ["$opcion" != "4" ];do
+echo "1) Crear usuario"
+echo "2) Agregar un grupo"
+echo "3) agregar usuario a grupo"
+echo "0) salir"
+read opcion
+case $opcion in
+1)crear_usuario
+;;
+2)agregar_grupo
+;;
+3)agregar_usuario_a_grupo
+;;
+0)salir
+;;
+
+
